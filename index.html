@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Checker 3000</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Presidential SI Challenge · Version 1</p>
+        <h1>Game Checker <span>3000</span></h1>
+        <p class="intro">A careful first check for possible copied game screenshots. It gives clues, not accusations.</p>
+      </section>
+
+      <section class="checker-card" aria-labelledby="checker-title">
+        <div class="card-heading">
+          <div><p class="step-label">1 · Checking</p><h2 id="checker-title">Compare two game screenshots</h2></div>
+          <span class="status-dot">Safe prototype</span>
+        </div>
+
+        <label class="drop-zone" id="dropZone" for="imageInput">
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" />
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>Suspected game screenshot</strong>
+          <span>Drop an image here or click to choose</span>
+          <small id="fileName">No image selected</small>
+        </label>
+
+        <div class="preview-wrap hidden" id="previewWrap">
+          <img id="preview" alt="Suspected game screenshot preview" />
+          <button class="text-button" id="removeImage" type="button">Remove image</button>
+        </div>
+
+        <label class="field-label" for="gameName">Suspected game name <span>(optional)</span></label>
+        <input class="text-input" id="gameName" type="text" placeholder="Example: My Adventure Game" maxlength="80" />
+
+        <label class="field-label comparison-name-label" for="gameConcept">Suspected game concept <span>(optional)</span></label>
+        <textarea class="text-input concept-input" id="gameConcept" placeholder="What does the player do? Example: climb a tower while avoiding traps." maxlength="500"></textarea>
+
+        <label class="mini-drop-zone" id="referenceDropZone" for="referenceInput">
+          <input id="referenceInput" type="file" accept="image/png,image/jpeg,image/webp" />
+          <strong>Original screenshot (optional)</strong>
+          <span id="referenceFileName">No comparison image selected</span>
+        </label>
+        <div class="preview-wrap hidden" id="referencePreviewWrap">
+          <img id="referencePreview" alt="Original screenshot preview" />
+          <button class="text-button" id="removeReference" type="button">Remove comparison</button>
+        </div>
+
+        <label class="field-label comparison-name-label" for="originalGameName">Original game name <span>(optional)</span></label>
+        <input class="text-input" id="originalGameName" type="text" placeholder="Example: The original game" maxlength="80" />
+
+        <label class="field-label comparison-name-label" for="originalConcept">Original game concept <span>(optional)</span></label>
+        <textarea class="text-input concept-input" id="originalConcept" placeholder="Describe what happens in the original game." maxlength="500"></textarea>
+
+        <label class="unknown-original"><input id="unknownOriginal" type="checkbox" /> I do not know which game is original</label>
+
+        <button class="primary-button" id="checkButton" type="button" disabled>Check Game</button>
+        <p class="helper-text">Images save only in this browser. The AI key stays on the server.</p>
+
+        <section class="result hidden" id="result" aria-live="polite">
+          <div class="result-topline"><p class="step-label">2 · Result</p><span id="confidence" class="confidence"></span></div>
+          <h2 id="resultTitle"></h2>
+          <p id="resultText"></p>
+          <div class="signals" id="signals"></div>
+          <div class="notice"><strong>Safety rule:</strong> this is a clue, not proof. It does not decide legal ownership or punish anyone.</div>
+          <button class="secondary-button" id="scanAgain" type="button">Scan again</button>
+        </section>
+      </section>
+
+      <section class="history-card" aria-labelledby="history-title">
+        <div class="card-heading"><div><p class="step-label">3 · Game</p><h2 id="history-title">Recent checks</h2></div></div>
+        <div id="history" class="history-list"></div>
+        <p class="helper-text">Saves on this computer only for now.</p>
+      </section>
+
+      <footer>Game Checker 3000 · Built to protect original ideas carefully</footer>
+    </main>
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
